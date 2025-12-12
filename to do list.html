@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, lightblue, lightpink); 
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        #task {
+            padding: 10px;
+            font-size: 25px;
+        }
+
+        #addbtn {
+            padding: 10px 15px;
+            font-size: 25px;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        li {
+            margin: 8px;
+            padding: 10px;
+            background: white;
+            display: inline-block;
+            width: 350px;
+        }
+
+        li button {
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>To-Do List</h2>
+
+    <input id="task" placeholder="Enter Number">
+    <button id="addbtn">Add</button>
+
+    <ul id="list"></ul>
+
+    <script>
+      let input = document.querySelector("#task");
+      let addBtn = document.querySelector("#addbtn");
+      let list = document.querySelector("#list");
+
+      addBtn.addEventListener("click", () => {
+        let taskText = input.value.trim();
+
+        if (taskText === "") return;
+
+        //  <li> create
+          
+        let li = document.createElement("li");
+        li.textContent = taskText;
+
+        //  Delete Button create
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.onclick = () => li.remove();
+
+        li.appendChild(del);
+        list.appendChild(li);
+
+        input.value = "";
+      });
+    </script>
+
+</body>
+</html>
